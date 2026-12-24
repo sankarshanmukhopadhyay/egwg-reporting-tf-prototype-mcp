@@ -88,7 +88,9 @@ network daemon.
 
 Preserve the registry to retain collection-time identity semantics. Back up
 source and derived data with appropriate access restrictions; test restore,
-not just backup creation. A withdrawn source must not be reintroduced by
+not just backup creation. A WARM index directory includes its `master.key`;
+keep it with the store for restore and protect every copy of the directory as
+sensitive source content. A withdrawn source must not be reintroduced by
 rollback. Stop and investigate on integrity errors; an empty search is not a
 health check. Record version, corpus, backend, counts, failures, duration and
 operator disposition without retaining sensitive query text unnecessarily.
