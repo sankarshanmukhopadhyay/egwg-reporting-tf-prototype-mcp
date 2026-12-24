@@ -22,6 +22,7 @@ export function select(tree, config) {
     if(m[5]==='.summary.md') g.summaries.push({path:e.path,blob:e.sha,bytes:e.size}); else g.excluded_files++;
     groups.set(id,g);
   }
+  if(config.directories.some(d=>![...seen].some(p=>p.startsWith(d+'/')))) throw Error('selected directory has no files in tree');
   const recordings=[...groups.values()].sort((a,b)=>a.id.localeCompare(b.id));
   const months={};
   for(let d=new Date(config.start.slice(0,7)+'-01');d.toISOString().slice(0,10)<config.end;d.setUTCMonth(d.getUTCMonth()+1)) months[d.toISOString().slice(0,7)]={observed:0,with_summary:0,summary_bytes:0};

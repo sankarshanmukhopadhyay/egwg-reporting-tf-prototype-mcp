@@ -18,10 +18,18 @@ This interval is illustrative, not approved. Run tests with
 
 Recording IDs are directory plus filename timestamp, not verified meeting IDs.
 Only exact .summary.md suffixes are selected; other recording files are counted
-but excluded. Blob identity is not source authenticity or semantic deduplication.
-Unknown filenames remain visible. Zero observed recordings is not zero meetings.
+but excluded. `with_summary` counts files, not usable summary content: three
+2025 EGWG recordings at the cited cache revision contain only summary headers
+and are skipped by ingestion. Blob identity is not source authenticity or
+semantic deduplication. Unknown filenames remain visible. A selected directory
+with no files fails; zero observed recordings in an existing directory is not
+zero meetings.
 Compare with authoritative calendar and source owners; review summary content,
-duplicates and permissions before use. No Confluence page selection is inferred
+duplicates and permissions before use. All 33 summary files in the two EGWG
+meeting folders at `db555ff` have `Approved: false` in their headers. The
+corpus owner must decide whether those unapproved AI summaries may be used as
+report evidence; the selector does not inspect or override approval status.
+No Confluence page selection is inferred
 from compressed export filenames; use existing normalization and independently
 review page IDs, organizational scope and event dates. Current snapshots do not
 establish historical page state. Keep manifests and source content private unless

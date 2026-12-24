@@ -13,4 +13,6 @@ test('truncated tree rejected',()=>assert.throws(()=>select({truncated:true,tree
 test('duplicate path rejected',()=>{const b=blob('GMT20260501-120000_Recording.summary.md');assert.throws(()=>select(tree(b,b),config));});
 test('invalid date and unknown names visible',()=>assert.equal(select(tree(blob('GMT20260230-120000_Recording.summary.md'),blob('unknown.md')),config).unclassified.length,2));
 test('empty scope rejected',()=>assert.throws(()=>select(tree(),{...config,directories:[]})));
-test('empty result never establishes coverage',()=>assert.equal(select(tree(),config).coverage,'not_established'));
+test('missing selected directory fails instead of returning false empty success',()=>assert.throws(()=>select(tree(),config),/selected directory/));
+test('existing directory with metadata only never establishes coverage',()=>assert.equal(select(tree(blob('metadata.json')),config).coverage,'not_established'));
+test('one misspelled directory among valid ones fails',()=>assert.throws(()=>select(tree(blob('metadata.json')),{...config,directories:[dir,dir+'-typo']}),/selected directory/));
