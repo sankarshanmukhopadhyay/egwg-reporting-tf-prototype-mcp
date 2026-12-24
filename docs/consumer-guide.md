@@ -49,19 +49,21 @@ you can ask the agent to call the named tool with these arguments.
 Discover EGWG summaries:
 
 ```json
-{"filter_wg":"Ecosystem Governance","content_type":"AI Summary","limit":50,"offset":0}
+{"filter_wg":"EGWG","content_type":"AI Summary","limit":50,"offset":0}
 ```
 
 Call list_documents with these arguments. Follow the next offset in the
 response until the listing is exhausted. The listing shows titles, dates,
 types and organizational units; it does not return full source passages or
 document identifiers. It lists indexed documents, not the expected meeting
-calendar or all source files.
+calendar or all source files. `EGWG` also matches the plenary and Reporting
+Tools TF; check the returned organizational unit and approved manifest before
+using any result. A matching name does not establish access rights.
 
 Search for reporting evidence:
 
 ```json
-{"query":"reporting templates and agreed deliverables","filter_wg":"Ecosystem Governance","top_k":10}
+{"query":"reporting templates and agreed deliverables","filter_wg":"EGWG","top_k":10}
 ```
 
 Call search with these arguments. Working-group matching is a case-insensitive
