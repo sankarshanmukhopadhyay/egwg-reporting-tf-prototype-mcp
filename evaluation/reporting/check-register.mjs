@@ -13,12 +13,14 @@ export function check(r) {
   const sources = new Set();
   for (const s of r.sources) {
     if (!s || ![s.id,s.document_id,s.chunk_id,s.locator,s.passage].every(nonempty) ||
+        !s.chunk_id.startsWith(`${s.document_id}#`) ||
         sources.has(s.id)) throw new Error('invalid or duplicate source');
     sources.add(s.id);
   }
   const claims = new Set();
   for (const c of r.claims) {
     if (!c || ![c.id,c.text,c.category].every(nonempty) || claims.has(c.id) ||
+        !['accomplishments','deliverables','decisions','activity','progress','challenges','priorities'].includes(c.category) ||
         !['discussion','plan','decision','activity','completed'].includes(c.status) ||
         !['supported','unsupported','contradictory','pending'].includes(c.review) ||
         typeof c.include !== 'boolean' || !Array.isArray(c.source_ids) ||
@@ -29,8 +31,8 @@ export function check(r) {
     if (c.include && (c.review !== 'supported' || !c.source_ids.length ||
         c.event_date === null || c.event_date < r.period.start ||
         c.event_date >= r.period.end)) throw new Error('ineligible included claim');
-    if (c.include && c.category === 'deliverables' && c.status !== 'completed')
-      throw new Error('non-completion in deliverables');
+    if (c.include && ['accomplishments','deliverables'].includes(c.category) && c.status !== 'completed')
+      throw new Error('non-completion in accomplishments or deliverables');
   }
   return { structural_check: 'pass', included: r.claims.filter(c => c.include).length,
     acceptance: 'not_evaluated' };

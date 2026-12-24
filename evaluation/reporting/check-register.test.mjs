@@ -16,6 +16,9 @@ for (const [name, mutate] of [
   ['before start', r => r.claims[0].event_date='2025-12-31'],
   ['invalid date', r => r.claims[0].event_date='2026-02-30'],
   ['plan as deliverable', r => r.claims[0].category='deliverables'],
+  ['plan as accomplishment', r => r.claims[0].category='accomplishments'],
+  ['category spelling bypass', r => r.claims[0].category='Deliverables'],
+  ['cross-document chunk reference', r => r.sources[0].chunk_id='other-doc#chunk-001'],
   ['duplicate source', r => r.sources.push(r.sources[0])],
   ['duplicate claim', r => r.claims.push(r.claims[0])]
 ]) test(name, () => { const r=fixture(); mutate(r); assert.throws(()=>check(r)); });

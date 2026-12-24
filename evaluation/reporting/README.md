@@ -27,6 +27,9 @@ storage, not in public commits or CI artifacts.
 1. Use MCP list_documents with the agreed working-group filter, paginate to
    completion, and reconcile with the inventory. Filter content types and dates
    against the approved manifest; do not assume search implements a date filter.
+   The listing has titles, dates, content types and groups, but no document or
+   recording IDs. Match on those fields provisionally; use curated records for
+   exact ID reconciliation and resolve ambiguous matches with the source owner.
 2. Search separately for each reporting question in questions.json. Repeat with
    alternative terminology and known deliverable names. Capture actual requests,
    results, withheld counts and errors. Use the existing evaluator with
